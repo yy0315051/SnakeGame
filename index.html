@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>贪吃蛇小游戏</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>贪吃蛇小游戏</h1>
+        <div class="controls">
+          <button id="startBtn">开始</button>
+          <button id="pauseBtn">暂停</button>
+          <button id="resetBtn">重开</button>
+          <label>
+            速度
+            <select id="speedSelect">
+              <option value="160">慢</option>
+              <option value="120" selected>中</option>
+              <option value="80">快</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main class="main">
+        <canvas id="game" width="400" height="400" aria-label="游戏画布"></canvas>
+        <div class="sidebar">
+          <div class="score">分数：<span id="score">0</span></div>
+          <div class="hint">
+            方向键或 WASD 控制；手机可用下方按钮。
+          </div>
+          <div class="mobile-controls">
+            <button data-dir="up">↑</button>
+            <div class="middle-row">
+              <button data-dir="left">←</button>
+              <button data-dir="right">→</button>
+            </div>
+            <button data-dir="down">↓</button>
+          </div>
+        </div>
+      </main>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="dialog">
+          <h2>游戏结束</h2>
+          <p>最终分数：<span id="finalScore">0</span></p>
+          <button id="restartBtn">再来一局</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
